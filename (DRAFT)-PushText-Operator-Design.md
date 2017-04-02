@@ -25,8 +25,8 @@ The following tables outlines the parameters general parameters that available i
 | port | Specifies the port number to use when executing the REST API calls. | `Required` | |
 | username | Specifies the username to use when executing the REST API calls. | `Required` | |
 | password | Specifies the password to use when executing the REST API calls. | `Required` | |
-| collectionName | Specifies the name of the collection that the REST API callshould run against. This parameter cannot be set if the **collectionNameAttr** parameter is specified. | `Optional` | |
-| collectionNameAttr | "Specifies the name of the input attribute that contains the collection that the REST API call should run against. This parameter cannot be set if the **collectionName** parameter is specified." | `Optional` | `collectionName` |
+| collectionName | Specifies the name of the collection that the REST API callshould run against. This parameter cannot be set if the **collectionNameAttr** parameter is specified. If neither this parameter, nor the **collectionNameAttr** parameter are set, the operator will look for an attribute called "collectionName" and use the value provided by that attribute.  | `Optional` | |
+| collectionNameAttr | "Specifies the name of the input attribute that contains the collection that the REST API call should run against. This parameter cannot be set if the **collectionName** parameter is specified." If neither this parameter, nor the **collectionName** parameter are set, the operator will look for an attribute called "collectionName" and use the value provided by that attribute. | `Optional` | `collectionName` |
 | outputFormat | Specifies the output format that the results should be returned as. By default, most REST API calls will return the results in XML. Valid values depend on the specific REST API call being made, however `application/xml` and `application/json` are generally supported by all REST API calls. | `Optional` | `application/xml` |
 | resultAttrName | Specifies the name of the output attribute that should be populated with the results. The output attribute type should be *rstring*. If this parameter is not specified, the operator will look for an output attribute named *result* | `Optional` | `result` |
 
@@ -41,3 +41,14 @@ This operator will have the following input ports:
 ### Output Ports
 
 This operator will not have any output ports.
+
+### Error Handling
+
+The operator will log a warning in the following cases: 
+
+  * The **missingFieldPolicy** parameter is set to `Warning` 
+
+The operator will log an error and terminate in the following cases: 
+
+  * The **missingFieldPolicy** parameter is set to `Error`
+  * The **collectionName** and **collectionNameAttr** parameters are not set and the input schema does not contain an attribute named *collectionName*.
