@@ -59,7 +59,7 @@ I have reviewed the Admin API and this appears to be straight-forward to impleme
 
 Here are some possible solutions that could be implemented:
 
-### Solution 1 - List of attributes
+#### Solution 1 - List of attributes
 In this solution, the operator would have a parameter that accepts a list of Tuple Attributes. The name of the tuple attribute would be taken as the facet name. 
 
 For example, assume the following operator definition: 
@@ -78,7 +78,7 @@ Here, the operator is receiving a tuple with type `My_Input_Stream`. The paramet
 **PRO:** It is fairly easy for the user to specify which attributes to map to facets.
 **CON:** This approach prevents the same attribute from being mapped to multiple facets. It also requires that the names of the attributes in the input schema must match the facet names in the WEX collection. This may require an upstream `Functor` to modify the input schema. This approach also prevents the user from hard-coding a facet to a string unless that string is passed in as an attribute. 
 
-### Solution 2 - Mapping attribute
+#### Solution 2 - Mapping attribute
 In this solution, the user would need to create the mapping themselves in an upstream operator and pass that map in as an attribute. This doesn't really satisfy the requirement of having the operator do the mapping itself, but it's worth exploring since it gives the user fully control over how the mapping is done. 
 
 For this to work, the user would likely need a `Custom` or `Functor` upstream where they would create an `rstring` value with this format: `{"facetname" : "facetvalue"}`. Psuedo-code in a `Custom` operator may look like this: 
@@ -100,13 +100,13 @@ For this to work, the user would likely need a `Custom` or `Functor` upstream wh
 **PRO:** Gives the user full control over how the mapping is done.
 **CON:** Not handled automatically by the operator. Requires the user to have an additional operator upstream in order to build this mapping. 
 
-### Solution 3 - Hybrid
+#### Solution 3 - Hybrid
 This solution would actually implement both **Solution 1** and **Solution 2**. For simple scenarios where there is a direct mapping between attribute name and facet, the user can simply specify the attribute names in a parameter. Where the user needs more control over how attributes are mapped to facets, the operator can accept the full mapping as a single attribute. 
 
 **PRO:** Doesn't introduce any restrictions and makes the mapping easy to do for simple cases. For complex cases, the user has full control over how that mapping is done. 
 **CON:** May make the operator confusing to use, although this can be mitigated with good docs and examples. 
 
-### Solution 3a - Hybrid + Composite
+#### Solution 3a - Hybrid + Composite
 
 Proposed by @chanskw via [Comment](https://github.com/IBMStreams/streamsx.watsonexplorer/issues/15#issuecomment-290729792)
 
